@@ -64,3 +64,15 @@ with hash-chained gate evidence, and a six-law release gate for
 social humanoids with per-behaviour runtime enforcement. GuardedSight
 ports that verified decision layer to a real perception front end on
 edge NPU hardware.
+
+## Benchmark (2026-12-23)
+
+`python3 -m guarded_sight.benchmark` runs a seeded, deterministic
+5,000-frame proposal stream through the envelope and evidence chain.
+Measured on the build host (decision layer only, no VLM inference):
+ALLOW 140 / WARN 1,439 / STOP 3,421, 46 handovers, decide latency
+p50 2.2 µs / p95 3.9 µs, ~364k decisions/s, evidence verify+replay
+69 ms, and 0 violations of independently written safety invariants
+(no ALLOW above a zone speed cap, in an unmapped zone, on a hazard
+proposal, or below clear-confidence). Test suite is now 26 tests,
+re-verified in an isolated copy.
